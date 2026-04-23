@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ajax Audio Campaign Dashboard (Prototype)
 
-## Getting Started
+Klikbare demo-app voor interne presentatie van seizoensplanning voor audiocampagnes.
 
-First, run the development server:
+## Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Mock data (geen backend/auth)
+
+## Starten
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` (redirect naar `/dashboard`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Beschikbare pagina's
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/dashboard` - seizoensoverzicht met 3 lagen, legenda, filters en aanvraagflow
+- `/campaigns/[id]` - campagne detail + mock rapportage
 
-## Learn More
+## Wat is mock
 
-To learn more about Next.js, take a look at the following resources:
+De volgende onderdelen zijn volledig mock:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Campagnedata in `src/data/mock-campaigns.ts`
+- Rapportagecijfers (bereik, luisteraars, CPM, voortgang)
+- Aanvraagflow in de modal (submit toont succesmelding, slaat niets op)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structuur
 
-## Deploy on Vercel
+- `src/types/campaign.ts` - typed modellen (`Campaign`, `Category`, `Channel`)
+- `src/constants/campaigns.ts` - categorie/kanaal/status labels en seizoen-constants
+- `src/lib/campaign-utils.ts` - timeline- en filterlogica
+- `src/components/dashboard/*` - modulaire dashboard UI componenten
+- `src/app/dashboard/page.tsx` - dashboard route
+- `src/app/campaigns/[id]/page.tsx` - detailroute
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Doorbouwen naar echte app
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Data laag vervangen**
+   - Vervang `mockCampaigns` door API-calls (bijv. via Route Handlers of externe service).
+   - Houd de types in `src/types/campaign.ts` als contract.
+2. **Backend integratie**
+   - Koppel de submit in `new-campaign-dialog.tsx` aan een endpoint.
+   - Voeg validatie en foutafhandeling toe op serverniveau.
+3. **Auth en rollen**
+   - Voeg authenticatie toe (bijv. NextAuth of externe provider).
+   - Introduceer rollen voor aanvragen/planning/rapportage.
+4. **Echte rapportage**
+   - Koppel metrics aan campaign IDs en periode.
+   - Voeg live berekeningen toe voor bereik, CPM en voortgang.
